@@ -3929,15 +3929,17 @@ const commonDialoguesRounds = [
         );
       }
 
-      appendSpeechBubble({
-        side: "left",
-        text: "你的解釋無法消除我的疑慮。",
-      },
-      {
-        side: "left",
-        text: "我會記住今日你所說的一切。",
-      }
-    );
+      appendSpeechBubble(
+        {
+          side: "left",
+          text: "你的解釋無法消除我的疑慮。",
+        },
+        () =>
+          appendSpeechBubble({
+            side: "left",
+            text: "我會記住今日你所說的一切。",
+          }),
+      );
 
       if (typingStatusBadge) {
         typingStatusBadge.textContent = "狡辯失敗";
